@@ -9,9 +9,10 @@
     <link rel="stylesheet" href="./assets/fonts/_rubikdoodleshadow.css">
 
     <link rel="stylesheet" href="./styles/header/_header.css">
+    <link rel="stylesheet" href="./styles/main/_main.css">
     <link rel="stylesheet" href="./styles.css">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon/logo-favicon.png">
     <title>Express Bestellung</title>
 </head>
 <!-- onload="init()" -->
@@ -27,8 +28,28 @@
         </div>
     </header>
 
-    <main>
-        
+    <main class="main">
+        <section class="main__hero">
+            <div class="main__hero_img">
+                <img src="./assets/img/hero.jpg" alt="Hero of Burgerhouse">
+            </div>
+        </section>
+        <section class="main__restaurant">
+            <div class="main__restaurant_icon">
+                <img src="./assets/icons/burger.svg" alt="burger-icon">
+            </div>
+            <div class="main__restaurant_header">
+                <h1 class="main__restaurant_header-title"><span>Burger</span>House</h1>
+                <div class="main__restaurant_header-note">
+                    <div class="note__icon">
+                        <img src="./assets/icons/star.svg" alt="rating-star">
+                    </div>
+                    <p class="note__rating">4,1</p>
+                    <p class="note__reviews">(317)</p>
+                </div>
+            </div>
+            <p class="main__restaurant_descr">The best of Burgers, Pizza, and Greens, all in one great place.</p>
+        </section>
     </main>
 
     <footer class="height-128">
