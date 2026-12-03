@@ -5,280 +5,37 @@
     scroll-behavior: smooth;
 }
 
-button {
-    border: none;
-    cursor: pointer;
-    background-color: rgba(255, 255, 255, 0);
-    padding: 0;
+.height-128 {
+    height: 128px;
+    padding: 0 max(calc(50% - 720px), 64px);
 
     display: flex;
-    justify-content: center;
+    flex-direction: row;
     align-items: center;
+    
+    background-color: orange;
 }
 
-h2 {
-    font-size: 2em;
-}
 
-#orderBtn {
-    height: 30px;
-    padding: 8px;
-    justify-self: center;
-    align-self: center;
-    border-radius: 24px;
-    border: 2px solid;
-}
-
-#openCartBtn {
-    position: relative;
-}
-
-#totalAmount {
-    width: 16px;
-    height: 16px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    z-index: 2;
-
-    font-size: 0.8em;
-}
-
-.btn-blocked {
-    cursor: not-allowed;
-    opacity: 0.5;
-}
 
 .no-scroll {
     overflow: hidden;
 }
 
-.not-shown {
-    display: none;
-}
-
-.show-flex {
-    display: flex;
-}
-
-.whiteTheme {
-    background-color: var(--whiteTheme-bgColor);
-    color: var(--whiteTheme-color);
-}
-
-.cardWhiteTheme {
-    background-color: var(--cardWhiteTheme-bgColor);
-    color: var(--whiteTheme-color);
-}
-
-.darkTheme {
-    background-color: var(--darkTheme-bgColor);
-    color: var(--darkTheme-color);
-}
-
-.cardDarkTheme {
-    background-color: var(--cardDarkTheme-bgColor);
-    color: var(--darkTheme-color);
-}
 
 
+/* @media (max-width: 480px) {
 
-@media (max-width: 480px) {
-    .menu {
-        height: min-content;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-    }
-
-    .menu__header {
-        text-align: center;
-    }
-
-    .content {
-        padding: 24px;
-    }
-
-    .content__menu {
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .content__menu_categories {
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .meals {
-        width: 100%;
-    }
-
-    .meals__card {
-        flex-direction: column;
-    }
-
-    .meals__card_img {
-        width: 100%;
-    }
-
-    .meals__card_img>img {
-        width: 100%;
-
-        border-radius: 16px 16px 0 0;
-    }
-
-    .meals__card_content {
-        text-align: center;
-    }
-
-    .meals__card button {
-        padding-right: 0;
-        padding-bottom: 8px;
-        margin-right: auto;
-    }
-
-    #cartSection {
-        width: 100%;
-        position: fixed;
-        background-color: rgba(0, 0, 0, 0.3);
-        top: 41dvh;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 8px;
-        border-radius: 16px;
-        backdrop-filter: blur(10px);
-    }
-
-    .cart__positions_meal {
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .cart__positions_meal-details {
-        text-align: center;
-    }
-
-    #dialogBtn {
-        background-color: rgba(0, 0, 0, 0.0);
-    }
-
-    #closeCartBtn img {
-        transform: rotate(90deg);
-    }
 }
 
 @media (min-width: 481px) and (max-width: 864px) {
-    .menu {
-        height: min-content;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-    }
 
-    #cartSection {
-        width: 100%;
-        position: fixed;
-        background-color: rgba(0, 0, 0, 0.3);
-        top: 45dvh;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 8px;
-        border-radius: 16px;
-        backdrop-filter: blur(10px);
-    }
-
-    #dialogBtn {
-        background-color: rgba(0, 0, 0, 0.0);
-    }
-
-    .content__menu {
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .content__menu_categories {
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .meals {
-        width: 100%;
-    }
-
-    .meals__card {
-        flex-direction: column;
-    }
-
-    .meals__card_img {
-        width: 100%;
-    }
-
-    .meals__card_img>img {
-        width: 100%;
-
-        border-radius: 16px 16px 0 0;
-    }
-
-    .meals__card_content {
-        text-align: center;
-    }
-
-    .meals__card button {
-        padding-right: 0;
-        padding-bottom: 8px;
-        margin-right: auto;
-    }
-
-    #closeCartBtn img {
-        transform: rotate(90deg);
-    }
 }
 
 @media (min-width: 865px) and (max-width: 1279px) {
-    #cartSection {
-        width: 360px;
-        background-color: rgba(0, 0, 0, 0.3);
-        right: 0;
-        padding: 8px;
-        border-radius: 16px;
-        backdrop-filter: blur(10px);
-    }
 
-    #dialogBtn {
-        background-color: rgba(0, 0, 0, 0.0);
-    }
-
-    .meals {
-        width: 90%;
-    }
-
-    .content__menu {
-        gap: 32px;
-    }
-
-    .content__menu_categories {
-        gap: 12px;
-    }
 }
 
 @media (min-width: 1280px) {
-    #openCartBtn {
-        display: none;
-    }
 
-    #closeCartBtn {
-        display: none;
-    }
-
-    .cart {
-        display: flex;
-    }
-}
+} */

@@ -1,0 +1,27 @@
+.header {
+    justify-content: space-between;
+}
+
+.header__logo {
+    cursor: pointer;
+}
+
+.header__hamburger {
+    width: 45px;
+    height: min-content;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+}
+
+.header__hamburger_line {
+    width: 100%;
+    height: 5px;
+
+    background-color: white;
+    border-radius: 16px;
+}
