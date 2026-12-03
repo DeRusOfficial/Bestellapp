@@ -20,7 +20,7 @@
 let categories = document.getElementById('categories');
 
 function init() {
-    for (let i = 0; i < mealsDatabase.length; i++) {
+for (let i = 0; i < mealsDatabase.length; i++) {
         categories.innerHTML += `
             <div class="category__header">
                 <div class="category__header_icon">
@@ -32,7 +32,6 @@ function init() {
             <div class="category__meals">
                 ${loadCurrentMeals(mealsDatabase[i])}
             </div>
-            
         `;
     }
 
