@@ -7,7 +7,7 @@
 
 .height-128 {
     height: 128px;
-    padding: 0 max(calc(50% - 720px), 64px);
+    padding: 0 max(calc(50% - 960px), 64px);
 
     display: flex;
     flex-direction: row;
