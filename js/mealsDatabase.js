@@ -60,7 +60,40 @@ let mealsDatabase = [
           "ingredients": "Chicken, Mozzarella, Gorgonzola, Fontina,  Parmigiano Reggiano",
           "price": "15.90",
           "amount": 0,
-          "img": "./assets/img/meals/pizza/quattro-formaggi-with-chicken .jpg"
+          "img": "./assets/img/meals/pizza/quattro-formaggi-with-chicken.jpg"
+        },
+      ]
+    },
+
+    {"category": "Salad",
+      "meals": [
+        {
+          "name": "Warm beef arugula salad",
+          "ingredients": "Beef, Arugula, Field salad, Greek feta, Cherry tomatoes, Sun-dried Tomatoes, Balsamic-vinegar dressing",
+          "price": "16.90",
+          "amount": 0,
+          "img": "./assets/img/meals/salad/warm-beef-arugula-salad.jpg"
+        },
+        {
+          "name": "Mini green salad",
+          "ingredients": "Green salad, Cucumber, Carrots, Parsley, Radishes",
+          "price": "7.90",
+          "amount": 0,
+          "img": "./assets/img/meals/salad/mini-green-salad.jpg"
+        },
+        {
+          "name": "Green salad with sea food",
+          "ingredients": "Mixed greens, Cherry tomatoes, Red onion, Mussels, Squid rings, Shrimp, Dijon mustard-lemon dressing with dill",
+          "price": "16.90",
+          "amount": 0,
+          "img": "./assets/img/meals/salad/green-salad-with-sea-food.jpg"
+        },
+        {
+          "name": "Vegan green salad with tofu",
+          "ingredients": "Green salad, Cherry tomatoes, Cucumber, Baby spinach, Edamame, Radishes, Bittercress, Tofu, Peanuts",
+          "price": "14.90",
+          "amount": 0,
+          "img": "./assets/img/meals/salad/vegan-green-salad-with-tofu.jpg"
         },
       ]
     }

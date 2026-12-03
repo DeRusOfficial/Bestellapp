@@ -95,7 +95,7 @@
     height: 60px;
     background-color: #E76C1F;
 
-    margin-bottom: 16px;
+    margin-bottom: 24px;
     padding: 0 max(calc(50% - 672px), 112px);
 
     display: flex;
@@ -121,12 +121,15 @@
 
 
 .category__meals {
-    margin: 16px 0 32px 0;
     padding: 0 max(calc(50% - 720px), 64px);
 
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.category .category__meals .meal:last-child {
+    margin-bottom: 64px;
 }
 
 .meal {
@@ -172,6 +175,8 @@
 }
 
 .meal__info_ingredients {
+    width: 350px;
+
     font-size: 1em;
     font-weight: 500;
 }

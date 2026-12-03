@@ -29,7 +29,10 @@ function init() {
                 <h2 class="category__header_title">${mealsDatabase[i].category}</h2>
             </div>
 
-            ${loadCurrentMeals(mealsDatabase[i])}
+            <div class="category__meals">
+                ${loadCurrentMeals(mealsDatabase[i])}
+            </div>
+            
         `;
     }
 
@@ -45,27 +48,26 @@ function init() {
 }
 
 function loadCurrentMeals(currentMeal) {
+    let arrOfMeals = []
     for (let meal = 0; meal < currentMeal.meals.length; meal++) {
-        return `
-            <div class="category__meals">
-                <div class="meal">
-                    <div class="meal__img">
-                        <img src="${currentMeal.meals[meal].img}" alt="Picture of ${currentMeal.meals[meal].name}">
-                    </div>
-                    <div class="meal__info">
-                        <h3 class="meal__info_title">${currentMeal.meals[meal].name}</h3>
-                        <p class="meal__info_ingredients">${currentMeal.meals[meal].ingredients}</p>
-                    </div>
-                    <div class="meal__interaction">
-                        <p class="meal__interaction_price">${currentMeal.meals[meal].price}</p>
-                        <button class="meal__interaction_button">Add to basket</button>
-                    </div>
+        arrOfMeals[meal] = `
+            <div class="meal">
+                <div class="meal__img">
+                    <img src="${currentMeal.meals[meal].img}" alt="Picture of ${currentMeal.meals[meal].name}">
+                </div>
+                <div class="meal__info">
+                    <h3 class="meal__info_title">${currentMeal.meals[meal].name}</h3>
+                    <p class="meal__info_ingredients">${currentMeal.meals[meal].ingredients}</p>
+                </div>
+                <div class="meal__interaction">
+                    <p class="meal__interaction_price">${currentMeal.meals[meal].price}</p>
+                    <button class="meal__interaction_button">Add to basket</button>
                 </div>
             </div>
         `;
 
     }
-    console.log(currentMeal)
+    return arrOfMeals.join("")
 }
 
 
