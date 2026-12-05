@@ -55,11 +55,11 @@ function loadCurrentMeals(currentMeal) {
                     <img src="${currentMeal.meals[meal].img}" alt="Picture of ${currentMeal.meals[meal].name}">
                 </div>
                 <div class="meal__info">
-                    <h3 class="meal__info_title">${currentMeal.meals[meal].name}</h3>
+                    <h3 class="meal__info_name">${currentMeal.meals[meal].name}</h3>
                     <p class="meal__info_ingredients">${currentMeal.meals[meal].ingredients}</p>
                 </div>
                 <div class="meal__interaction">
-                    <p class="meal__interaction_price">${currentMeal.meals[meal].price}</p>
+                    <p class="meal__interaction_price">${currentMeal.meals[meal].price}€</p>
                     <button class="meal__interaction_button">Add to basket</button>
                 </div>
             </div>
