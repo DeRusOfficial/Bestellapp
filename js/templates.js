@@ -1,47 +1,55 @@
-function returnMealTemplate(i) {
+function returnCategoriesContent(receivedMealsDB, i) {
     return `
-        <div class="meals__card cardWhiteTheme">
-            <div class="meals__card_img">
-                <img src="${mealsDatabase[i].img}" alt="${mealsDatabase[i].img}">
+        <div class="category__header">
+            <div class="category__header_icon">
+                <img src="./assets/icons/categories/${receivedMealsDB[i].category}.png" alt="burger icon">
             </div>
-            <div class="meals__card_content">
-                <h3 class="meals__card_content-header">${mealsDatabase[i].name}</h3>
-                <div class="meals__card_content-category">${mealsDatabase[i].category}</div>
-                <div class="meals__card_content-price">${mealsDatabase[i].price}</div>
-                <div class="meals__card_content-descr">${mealsDatabase[i].description}</div>
-            </div>
-            <button><img src="./assets/icons/counter/plus.svg" alt="In Warenkorb hinzufügen" onclick="addToCart(${i})"></button>
+            <h2 class="category__header_title">${receivedMealsDB[i].category}</h2>
+        </div>
+
+        <div class="category__meals">
+            ${loadCurrentMeals(receivedMealsDB[i])}
         </div>
     `;
 }
 
-function returnCartTemplate(mealData, i) {
+function returnMealTemplate(currentMeal, meal) {
     return `
-        <div id="position-${mealData[i].name}" class="cart__positions_meal">
-            <div class="cart__positions_meal-details">
-                <h3 class="meal-name">${mealData[i].name}</h3>
-                <p class="meal-price">${mealData[i].price}</p>
+        <div class="meal">
+            <div class="meal__img">
+                <img src="${currentMeal.meals[meal].img}" alt="Picture of ${currentMeal.meals[meal].name}">
             </div>
-            <div class="cart__positions_meal-amount">
-                <button onclick="subtractAmount(${i})"><img src="./assets/icons/counter/minus.svg" alt="Weniger"></button>
-                <p id="amountId-${i}">${mealData[i].amount}</p>
-                <button onclick="addAmount(${i})"><img src="./assets/icons/counter/plus.svg" alt="Mehr"></button>
-                <button class="cart__positions_meal-bin" onclick="deletePosition(${i})">
-                    <img src="./assets/icons/bin.svg" alt="Mülltonne">
-                </button>
+            <div class="meal__info">
+                <h3 class="meal__info_name">${currentMeal.meals[meal].name}</h3>
+                <p class="meal__info_ingredients">${currentMeal.meals[meal].ingredients}</p>
+            </div>
+            <div class="meal__interaction">
+                <p class="meal__interaction_price">${currentMeal.meals[meal].price}€</p>
+                <button class="meal__interaction_button">Add to basket</button>
             </div>
         </div>
     `;
 }
 
-function returnCartTemplateAtModal(mealDataLS, i) {
+function returnBasketTemplate() {
     return `
-        <tr class="modal__table_meal">
-            <th scope="row">
-                <span class="meal-name">${mealDataLS[i].name}</span>
-                <span class="meal-price">${mealDataLS[i].price}</span>
-            </th>
-            <td class="modal__table_amount">${mealDataLS[i].amount}x</td>
-        </tr>
+        <li class="position">
+            <div class="position__header">
+                <div class="position__header_amount">${amount}</div>
+                <h3 class="position__header_name">${name}</h3>
+            </div>
+            <div class="position__info">
+                <div class="position__info_amount">
+                    <div class="position__info_amount-btn">
+                        <img src="./assets/icons/order/bin.svg" alt="Arrow">
+                    </div>
+                    <div class="position__info_amount-num">${amount}</div>
+                    <div class="position__info_amount-btn">
+                        <img src="./assets/icons/order/plus.svg" alt="Arrow">
+                    </div>
+                </div>
+                <p class="position__info_price">${ptice}</p>
+            </div>
+        </li>
     `;
 }

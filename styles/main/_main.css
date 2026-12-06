@@ -307,6 +307,8 @@
 
     color: #363534;
     background-color: #FDEADC;
+
+    list-style: none;
 }
 
 .position__header {
