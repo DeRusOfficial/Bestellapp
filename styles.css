@@ -26,6 +26,10 @@
     display: none;
 }
 
+.changed-color {
+    color: #E76C1F;
+}
+
 
 
 /* @media (max-width: 480px) {

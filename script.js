@@ -8,21 +8,31 @@ const deliveryFee = 4.99;
 let totalAmount = 0;
 let totalCosts = 0;
 
+
+
 function init() {
     if (localStorage.getItem('mealsDatabaseAtLS') === null) {
         saveMealsDBAtLS();
     } else {
-        mealsDatabase = JSON.parse(localStorage.getItem('mealsDatabaseAtLS'))
+        let receivedMealsDB = getMealsDB();
+        mealsDatabase = receivedMealsDB;
+        loadCategoriesContent();
+        loadTotalCosts();
+
+        for (let k = 0; k < receivedMealsDB.length; k++) {
+            for (let j = 0; j < receivedMealsDB[k].meals.length; j++) {
+                if (receivedMealsDB[k].meals[j].amount !== 0) {
+                    basket.innerHTML += returnBasketMealPosition(receivedMealsDB, k, j);
+                }
+            }
+        }
     }
-    loadCategoriesContent();
-    loadTotalCosts();
-    // loadBasketPositions();
 }
 
-function loadCurrentMeals(currentMealCategory, i) {
+function loadCurrentMeals(receivedMealsDB, i) {
     let arrOfMeals = []
-    for (let meal = 0; meal < currentMealCategory.meals.length; meal++) {
-        arrOfMeals[meal] = returnMealTemplate(currentMealCategory, i, meal);
+    for (let meal = 0; meal < receivedMealsDB.meals.length; meal++) {
+        arrOfMeals[meal] = returnMealTemplate(receivedMealsDB, i, meal);
     }
     return arrOfMeals.join("");
 }

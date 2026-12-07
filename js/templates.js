@@ -13,19 +13,19 @@ function returnCategoriesContent(receivedMealsDB, i) {
     `;
 }
 
-function returnMealTemplate(currentMealCategory, i, meal) {
+function returnMealTemplate(receivedMealsDB, i, meal) {
     return `
         <div class="meal">
             <div class="meal__img">
-                <img src="${currentMealCategory.meals[meal].img}" alt="Picture of ${currentMealCategory.meals[meal].name}">
+                <img src="${receivedMealsDB.meals[meal].img}" alt="Picture of ${receivedMealsDB.meals[meal].name}">
             </div>
             <div class="meal__info">
-                <h3 class="meal__info_name">${currentMealCategory.meals[meal].name}</h3>
-                <p class="meal__info_ingredients">${currentMealCategory.meals[meal].ingredients}</p>
+                <h3 class="meal__info_name">${receivedMealsDB.meals[meal].name}</h3>
+                <p class="meal__info_ingredients">${receivedMealsDB.meals[meal].ingredients}</p>
             </div>
             <div class="meal__interaction">
-                <p class="meal__interaction_price">${currentMealCategory.meals[meal].price}€</p>
-                <button class="meal__interaction_button" onclick="addToBasket(${i}, ${meal})">Add to basket</button>
+                <p class="meal__interaction_price">${receivedMealsDB.meals[meal].price.toFixed(2)}€</p>
+                <button class="meal__interaction_button" onclick="addToBasket(this, ${i}, ${meal})">Add to basket</button>
             </div>
         </div>
     `;
@@ -45,24 +45,24 @@ function returnEmptyBasket() {
     `;
 }
 
-function returnBasketMealPosition() {
+function returnBasketMealPosition(receivedMealsDB, i, meal) {
     return `
         <li class="position">
             <div class="position__header">
-                <div class="position__header_amount">${amount}</div>
-                <h3 class="position__header_name">${name}</h3>
+                <div class="position__header_amount">${receivedMealsDB[i].meals[meal].amount}x</div>
+                <h3 class="position__header_name">${receivedMealsDB[i].meals[meal].name}</h3>
             </div>
             <div class="position__info">
                 <div class="position__info_amount">
                     <div class="position__info_amount-btn">
                         <img src="./assets/icons/order/bin.svg" alt="Arrow">
                     </div>
-                    <div class="position__info_amount-num">${amount}</div>
+                    <div class="position__info_amount-num">${receivedMealsDB[i].meals[meal].amount}</div>
                     <div class="position__info_amount-btn">
                         <img src="./assets/icons/order/plus.svg" alt="Arrow">
                     </div>
                 </div>
-                <p class="position__info_price">${price}</p>
+                <p class="position__info_price">${receivedMealsDB[i].meals[meal].price.toFixed(2)}</p>
             </div>
         </li>
     `;

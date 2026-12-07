@@ -14,10 +14,11 @@ function loadTotalCosts() {
             totalCosts = totalCosts + (receivedMealsDB[k].meals[j].price * receivedMealsDB[k].meals[j].amount);
         }
     }
+    totalCosts = totalCosts + deliveryFee;
     orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)})`;
 }
 
-function loadBasketPositions(i, meal) {
+function loadBasketTotalCosts(i, meal) {
 
     let receivedMealsDB = getMealsDB();
     totalAmount = 0;
@@ -26,25 +27,45 @@ function loadBasketPositions(i, meal) {
             totalAmount = totalAmount + receivedMealsDB[k].meals[j].amount
         }
     }
-    console.log(receivedMealsDB[i].meals[meal].price)
     
     if (totalAmount === 0) {
         basket.innerHTML = returnEmptyBasket();
         costs.classList.add('not-visible');
         orderBtn.classList.add('not-visible');
     } else {
-        totalCosts = totalCosts + (receivedMealsDB[i].meals[meal].price * receivedMealsDB[i].meals[meal].amount);
+        totalCosts = totalCosts + receivedMealsDB[i].meals[meal].price;
         orderBtn.classList.remove('not-visible');
         orderBtn.innerHTML = '';
         orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)})`;
     }
 }
 
-function addToBasket(i, meal) {
+function addToBasket(btnContent, i, meal) {
     // let receivedMealsDB = getMealsDB();
     mealsDatabase[i].meals[meal].amount++
     saveMealsDBAtLS();
-    loadBasketPositions(i, meal);
+
+    // basket.innerHTML += returnBasketMealPosition(i, meal);
+    renderBasketPosition();
+    loadBasketTotalCosts(i, meal);
+
+    let receivedMealsDB = getMealsDB();
+    btnContent.innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`;
+    btnContent.classList.add('changed-color');
+    // btnsForBasket[this].innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`
+}
+
+function renderBasketPosition() {
+    basket.innerHTML = '';
+
+    let receivedMealsDB = getMealsDB();
+    for (let k = 0; k < receivedMealsDB.length; k++) {
+        for (let j = 0; j < receivedMealsDB[k].meals.length; j++) {
+            if (receivedMealsDB[k].meals[j].amount !== 0) {
+                basket.innerHTML += returnBasketMealPosition(receivedMealsDB, k, j);
+            }
+        }
+    }
 }
 
 
