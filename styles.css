@@ -22,6 +22,10 @@
     overflow: hidden;
 }
 
+.not-visible {
+    display: none;
+}
+
 
 
 /* @media (max-width: 480px) {

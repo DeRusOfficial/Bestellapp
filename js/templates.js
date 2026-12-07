@@ -8,30 +8,44 @@ function returnCategoriesContent(receivedMealsDB, i) {
         </div>
 
         <div class="category__meals">
-            ${loadCurrentMeals(receivedMealsDB[i])}
+            ${loadCurrentMeals(receivedMealsDB[i], i)}
         </div>
     `;
 }
 
-function returnMealTemplate(currentMeal, meal) {
+function returnMealTemplate(currentMealCategory, i, meal) {
     return `
         <div class="meal">
             <div class="meal__img">
-                <img src="${currentMeal.meals[meal].img}" alt="Picture of ${currentMeal.meals[meal].name}">
+                <img src="${currentMealCategory.meals[meal].img}" alt="Picture of ${currentMealCategory.meals[meal].name}">
             </div>
             <div class="meal__info">
-                <h3 class="meal__info_name">${currentMeal.meals[meal].name}</h3>
-                <p class="meal__info_ingredients">${currentMeal.meals[meal].ingredients}</p>
+                <h3 class="meal__info_name">${currentMealCategory.meals[meal].name}</h3>
+                <p class="meal__info_ingredients">${currentMealCategory.meals[meal].ingredients}</p>
             </div>
             <div class="meal__interaction">
-                <p class="meal__interaction_price">${currentMeal.meals[meal].price}€</p>
-                <button class="meal__interaction_button">Add to basket</button>
+                <p class="meal__interaction_price">${currentMealCategory.meals[meal].price}€</p>
+                <button class="meal__interaction_button" onclick="addToBasket(${i}, ${meal})">Add to basket</button>
             </div>
         </div>
     `;
 }
 
-function returnBasketTemplate() {
+function returnEmptyBasket() {
+    return `
+        <div class="basket__content_empty">
+            <p class="basket__content_empty-info">
+                Nothing here yet.<br>
+                Go ahead and choose something delicious!
+            </p>
+            <div class="basket__content_empty-icon">
+                <img src="./assets/icons/menu/cart.svg" alt="Icon of basket">
+            </div>
+        </div>
+    `;
+}
+
+function returnBasketMealPosition() {
     return `
         <li class="position">
             <div class="position__header">
@@ -48,8 +62,28 @@ function returnBasketTemplate() {
                         <img src="./assets/icons/order/plus.svg" alt="Arrow">
                     </div>
                 </div>
-                <p class="position__info_price">${ptice}</p>
+                <p class="position__info_price">${price}</p>
             </div>
         </li>
+    `;
+}
+
+function returnCosts() {
+    return `
+        <tr class="costs__subtotal">
+            <th class="costs__subtotal_text">Subtotal</th>
+            <td class="costs__subtotal_value">00.00€</td>
+        </tr>
+        <tr class="costs__delivery">
+            <th class="costs__delivery_text">Delivery fee</th>
+            <td class="costs__delivery_value">4.99€</td>
+        </tr>
+        <tr class="costs__line">
+            <td></td>
+        </tr>
+        <tr class="costs__total">
+            <th class="costs__total_text">Total</th>
+            <td class="costs__total_value">4.99€</td>
+        </tr>
     `;
 }
