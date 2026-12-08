@@ -10,6 +10,8 @@ let totalCosts = 0;
 
 
 
+
+
 function init() {
     if (localStorage.getItem('mealsDatabaseAtLS') === null) {
         saveMealsDBAtLS();
@@ -19,10 +21,12 @@ function init() {
         loadCategoriesContent();
         loadTotalCosts();
 
-        for (let k = 0; k < receivedMealsDB.length; k++) {
-            for (let j = 0; j < receivedMealsDB[k].meals.length; j++) {
-                if (receivedMealsDB[k].meals[j].amount !== 0) {
-                    basket.innerHTML += returnBasketMealPosition(receivedMealsDB, k, j);
+        for (let category = 0; category < receivedMealsDB.length; category++) {
+            for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
+                if (receivedMealsDB[category].meals[meal].amount !== 0) {
+                    basket.innerHTML += returnBasketMealPosition(receivedMealsDB, category, meal);
+                    document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Added ${receivedMealsDB[category].meals[meal].amount}`;
+                    document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.add('changed-color')
                 }
             }
         }

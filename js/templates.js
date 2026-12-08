@@ -25,7 +25,7 @@ function returnMealTemplate(receivedMealsDB, i, meal) {
             </div>
             <div class="meal__interaction">
                 <p class="meal__interaction_price">${receivedMealsDB.meals[meal].price.toFixed(2)}€</p>
-                <button class="meal__interaction_button" onclick="addToBasket(this, ${i}, ${meal})">Add to basket</button>
+                <button id="btnAddToBasket-${i}-${meal}" class="meal__interaction_button" onclick="addToBasket(${i}, ${meal})">Add to basket</button>
             </div>
         </div>
     `;
@@ -58,7 +58,7 @@ function returnBasketMealPosition(receivedMealsDB, i, meal) {
                         <img src="./assets/icons/order/bin.svg" alt="Arrow">
                     </div>
                     <div class="position__info_amount-num">${receivedMealsDB[i].meals[meal].amount}</div>
-                    <div class="position__info_amount-btn">
+                    <div class="position__info_amount-btn" onclick="addAmount(${i}, ${meal})">
                         <img src="./assets/icons/order/plus.svg" alt="Arrow">
                     </div>
                 </div>
