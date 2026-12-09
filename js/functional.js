@@ -1,6 +1,4 @@
 function orderNow() {
-    console.log('Order!');
-
     let receivedMealsDB = getMealsDB();
     mealsDatabase = receivedMealsDB;
     
@@ -16,6 +14,8 @@ function orderNow() {
     saveMealsDBAtLS();
     basket.innerHTML = returnEmptyBasket();
     orderBtn.classList.remove('visible');
+    costs.innerHTML = '';
+    openDialog();
 }
 
 function loadCategoriesContent() {
@@ -41,6 +41,7 @@ function addAmount(i, meal) {
     saveMealsDBAtLS();
     renderBasketPosition();
     calculateTotalCosts();
+    costs.innerHTML = showCosts();
     orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`;
     document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.add('changed-color');
     document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`;
@@ -53,6 +54,7 @@ function reduceAmount(i, meal) {
     saveMealsDBAtLS();
     renderBasketPosition();
     calculateTotalCosts();
+    costs.innerHTML = showCosts();
     orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`;
 
     document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.add('changed-color');
@@ -65,7 +67,6 @@ function deletePosition(i, meal) {
     mealsDatabase[i].meals[meal].amount = 0;
 
     saveMealsDBAtLS();
-    console.log(checkTotalAmount())
     if (checkTotalAmount() === 0) {
         orderBtn.classList.remove('visible');
         basket.innerHTML = returnEmptyBasket();
@@ -90,6 +91,12 @@ function renderBasketPosition() {
             }
         }
     }
+}
+
+function showCosts() {
+    let subTotalCosts;
+    subTotalCosts = totalCosts - deliveryFee
+    return returnCosts(subTotalCosts, totalCosts);
 }
 
 function calculateTotalCosts() {

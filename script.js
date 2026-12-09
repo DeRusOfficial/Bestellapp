@@ -1,6 +1,7 @@
 const categories = document.getElementById('categories');
 const basket = document.getElementById('basketPositions');
 const costs = document.getElementById('costs');
+const dialog = document.getElementById('dialog');
 
 let orderBtn = document.getElementById('orderBtn');
 
@@ -15,9 +16,11 @@ function init() {
         saveMealsDBAtLS();
     } else if (checkTotalAmount() === 0) {
         basket.innerHTML = returnEmptyBasket();
+        costs.innerHTML = '';
         orderBtn.classList.remove('visible');
     } else {
         calculateTotalCosts();
+        costs.innerHTML = showCosts();
         renderBasketPosition();
         showOrderBtn(totalCosts);
     }

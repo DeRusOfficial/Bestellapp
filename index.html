@@ -7,9 +7,11 @@
     <link rel="stylesheet" href="./styles/variables/_variables.css">
     <link rel="stylesheet" href="./assets/fonts/_montserrat.css">
     <link rel="stylesheet" href="./assets/fonts/_rubikdoodleshadow.css">
+    <link rel="stylesheet" href="./assets/fonts/_palanquin.css">
 
     <link rel="stylesheet" href="./styles/header/_header.css">
     <link rel="stylesheet" href="./styles/main/_main.css">
+    <link rel="stylesheet" href="./styles/dialog/_dialog.css">
     <link rel="stylesheet" href="./styles.css">
 
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon/logo-favicon.png">
@@ -83,6 +85,16 @@
     </footer>
 
     <dialog id="dialog">
+        <section class="dialog">
+            <button class="dialog__btn" onclick="closeDialog()">
+                <img src="./assets/icons/order/close.svg" alt="Close dialog">
+            </button>
+            <div class="dialog__icon">
+                <img src="./assets/icons/order/deliver.png" alt="Delivery icon">
+            </div>
+            <h3 class="dialog__header">Order confirmed!</h3>
+            <p class="dialog__text">Your food is on the way!</p>
+        </section>
 
     </dialog>
 
@@ -90,7 +102,7 @@
     <script src="js/mealsDatabase.js"></script>
     <script src="js/templates.js"></script>
     <script src="js/functional.js"></script>
-    <!-- <script src="js/dialog.js"></script> -->
+    <script src="js/dialog.js"></script>
     
 </body>
 

@@ -94,22 +94,22 @@ function returnChangedBasketMealPosition(receivedMealsDB, i, meal) {
     `;
 }
 
-function returnCosts() {
+function returnCosts(subTotalCosts, totalCosts) {
     return `
         <tr class="costs__subtotal">
             <th class="costs__subtotal_text">Subtotal</th>
-            <td class="costs__subtotal_value">00.00€</td>
+            <td class="costs__subtotal_value">${subTotalCosts.toFixed(2)}€</td>
         </tr>
         <tr class="costs__delivery">
             <th class="costs__delivery_text">Delivery fee</th>
-            <td class="costs__delivery_value">4.99€</td>
+            <td class="costs__delivery_value">${deliveryFee}€</td>
         </tr>
         <tr class="costs__line">
             <td></td>
         </tr>
         <tr class="costs__total">
             <th class="costs__total_text">Total</th>
-            <td class="costs__total_value">4.99€</td>
+            <td class="costs__total_value">${totalCosts.toFixed(2)}€</td>
         </tr>
     `;
 }
