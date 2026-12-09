@@ -42,6 +42,18 @@ function addAmount(i, meal) {
     renderBasketPosition();
     calculateTotalCosts();
     orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`;
+    document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.add('changed-color');
+    document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`;
+}
+
+function reduceAmount(i, meal) {
+    let receivedMealsDB = getMealsDB();
+    mealsDatabase = receivedMealsDB;
+    mealsDatabase[i].meals[meal].amount--;
+    saveMealsDBAtLS();
+    renderBasketPosition();
+    calculateTotalCosts();
+    orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`;
 
     document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.add('changed-color');
     document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`;
@@ -53,9 +65,10 @@ function deletePosition(i, meal) {
     mealsDatabase[i].meals[meal].amount = 0;
 
     saveMealsDBAtLS();
-
+    console.log(checkTotalAmount())
     if (checkTotalAmount() === 0) {
         orderBtn.classList.remove('visible');
+        basket.innerHTML = returnEmptyBasket();
         document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Add to basket`;
         document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.remove('changed-color');
         init();
@@ -70,8 +83,10 @@ function renderBasketPosition() {
     let receivedMealsDB = getMealsDB();
     for (let k = 0; k < receivedMealsDB.length; k++) {
         for (let j = 0; j < receivedMealsDB[k].meals.length; j++) {
-            if (receivedMealsDB[k].meals[j].amount !== 0) {
+            if (receivedMealsDB[k].meals[j].amount === 1) {
                 basket.innerHTML += returnBasketMealPosition(receivedMealsDB, k, j);
+            } else if ((receivedMealsDB[k].meals[j].amount > 1)) {
+                basket.innerHTML += returnChangedBasketMealPosition(receivedMealsDB, k, j);
             }
         }
     }

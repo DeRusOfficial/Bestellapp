@@ -45,17 +45,43 @@ function returnEmptyBasket() {
     `;
 }
 
+// function
+
 function returnBasketMealPosition(receivedMealsDB, i, meal) {
     return `
         <li class="position">
             <div class="position__header">
-                <div class="position__header_amount">${receivedMealsDB[i].meals[meal].amount}x</div>
-                <h3 class="position__header_name">${receivedMealsDB[i].meals[meal].name}</h3>
+                <h3 class="position__header_name">${receivedMealsDB[i].meals[meal].amount}x ${receivedMealsDB[i].meals[meal].name}</h3>
             </div>
             <div class="position__info">
                 <div class="position__info_amount">
                     <div class="position__info_amount-btn" onclick="deletePosition(${i}, ${meal})">
                         <img src="./assets/icons/order/bin.svg" alt="Delete position">
+                    </div>
+                    <div class="position__info_amount-num">${receivedMealsDB[i].meals[meal].amount}</div>
+                    <div class="position__info_amount-btn" onclick="addAmount(${i}, ${meal})">
+                        <img src="./assets/icons/order/plus.svg" alt="Add amount">
+                    </div>
+                </div>
+                <p class="position__info_price">${receivedMealsDB[i].meals[meal].price.toFixed(2)}</p>
+            </div>
+        </li>
+    `;
+}
+
+function returnChangedBasketMealPosition(receivedMealsDB, i, meal) {
+    return `
+        <li class="position">
+            <div class="position__header">
+                <h3 class="position__header_name">${receivedMealsDB[i].meals[meal].amount}x ${receivedMealsDB[i].meals[meal].name}</h3>
+                <div class="position__header_btn" onclick="deletePosition(${i}, ${meal})">
+                    <img src="./assets/icons/order/bin.svg" alt="Delete position">
+                </div>
+            </div>
+            <div class="position__info">
+                <div class="position__info_amount">
+                    <div class="position__info_amount-btn" onclick="reduceAmount(${i}, ${meal})">
+                        <img src="./assets/icons/order/minus.svg" alt="Reduce amount">
                     </div>
                     <div class="position__info_amount-num">${receivedMealsDB[i].meals[meal].amount}</div>
                     <div class="position__info_amount-btn" onclick="addAmount(${i}, ${meal})">

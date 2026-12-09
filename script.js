@@ -23,7 +23,6 @@ function init() {
     }
     loadCategoriesContent();
     showAddedToBasket();
-
 }
 
 function loadCurrentMeals(receivedMealsDB, i) {
@@ -43,8 +42,6 @@ function getMealsDB() {
     return mealsDB
 }
 
-
-
 function showAddedToBasket() {
     let receivedMealsDB = getMealsDB();
     checkTotalAmount();
@@ -61,7 +58,7 @@ function showAddedToBasket() {
 
 function checkTotalAmount() {
     let receivedMealsDB = getMealsDB();
-
+    totalAmount = 0;
     for (let category = 0; category < receivedMealsDB.length; category++) {
         for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
             totalAmount = totalAmount + receivedMealsDB[category].meals[meal].amount;
