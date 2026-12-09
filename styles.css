@@ -22,12 +22,13 @@
     overflow: hidden;
 }
 
-.not-visible {
-    display: none;
+.visible {
+    display: flex;
 }
 
 .changed-color {
     color: #E76C1F;
+    cursor: not-allowed;
 }
 
 

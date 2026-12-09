@@ -253,7 +253,7 @@
     color: white;
     background-color: #E76C1F;
 
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
 

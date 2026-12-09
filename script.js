@@ -10,27 +10,20 @@ let totalCosts = 0;
 
 
 
-
-
 function init() {
     if (localStorage.getItem('mealsDatabaseAtLS') === null) {
         saveMealsDBAtLS();
+    } else if (checkTotalAmount() === 0) {
+        basket.innerHTML = returnEmptyBasket();
+        orderBtn.classList.remove('visible');
     } else {
-        let receivedMealsDB = getMealsDB();
-        mealsDatabase = receivedMealsDB;
-        loadCategoriesContent();
-        loadTotalCosts();
-
-        for (let category = 0; category < receivedMealsDB.length; category++) {
-            for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
-                if (receivedMealsDB[category].meals[meal].amount !== 0) {
-                    basket.innerHTML += returnBasketMealPosition(receivedMealsDB, category, meal);
-                    document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Added ${receivedMealsDB[category].meals[meal].amount}`;
-                    document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.add('changed-color')
-                }
-            }
-        }
+        calculateTotalCosts();
+        renderBasketPosition();
+        showOrderBtn(totalCosts);
     }
+    loadCategoriesContent();
+    showAddedToBasket();
+
 }
 
 function loadCurrentMeals(receivedMealsDB, i) {
@@ -48,4 +41,37 @@ function saveMealsDBAtLS() {
 function getMealsDB() {
     let mealsDB = JSON.parse(localStorage.getItem('mealsDatabaseAtLS')) || mealsDatabase;
     return mealsDB
+}
+
+
+
+function showAddedToBasket() {
+    let receivedMealsDB = getMealsDB();
+    checkTotalAmount();
+
+    for (let category = 0; category < receivedMealsDB.length; category++) {
+        for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
+            if (receivedMealsDB[category].meals[meal].amount !== 0) {
+                document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.add('changed-color');
+                document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Added ${receivedMealsDB[category].meals[meal].amount}`;
+            }
+        }
+    }
+}
+
+function checkTotalAmount() {
+    let receivedMealsDB = getMealsDB();
+
+    for (let category = 0; category < receivedMealsDB.length; category++) {
+        for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
+            totalAmount = totalAmount + receivedMealsDB[category].meals[meal].amount;
+        }
+    }
+
+    return totalAmount;
+}
+
+function showOrderBtn(totalCosts) {
+    orderBtn.classList.add('visible');
+    orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`
 }

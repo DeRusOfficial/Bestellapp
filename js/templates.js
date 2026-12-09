@@ -54,12 +54,12 @@ function returnBasketMealPosition(receivedMealsDB, i, meal) {
             </div>
             <div class="position__info">
                 <div class="position__info_amount">
-                    <div class="position__info_amount-btn">
-                        <img src="./assets/icons/order/bin.svg" alt="Arrow">
+                    <div class="position__info_amount-btn" onclick="deletePosition(${i}, ${meal})">
+                        <img src="./assets/icons/order/bin.svg" alt="Delete position">
                     </div>
                     <div class="position__info_amount-num">${receivedMealsDB[i].meals[meal].amount}</div>
                     <div class="position__info_amount-btn" onclick="addAmount(${i}, ${meal})">
-                        <img src="./assets/icons/order/plus.svg" alt="Arrow">
+                        <img src="./assets/icons/order/plus.svg" alt="Add amount">
                     </div>
                 </div>
                 <p class="position__info_price">${receivedMealsDB[i].meals[meal].price.toFixed(2)}</p>

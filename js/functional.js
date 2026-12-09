@@ -1,3 +1,23 @@
+function orderNow() {
+    console.log('Order!');
+
+    let receivedMealsDB = getMealsDB();
+    mealsDatabase = receivedMealsDB;
+    
+    for (let category = 0; category < receivedMealsDB.length; category++) {
+        for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
+            mealsDatabase[category].meals[meal].amount = 0;
+            document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Add to basket`;
+            document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.remove('changed-color');
+            totalCosts = 0 + deliveryFee;
+        }
+    }
+
+    saveMealsDBAtLS();
+    basket.innerHTML = returnEmptyBasket();
+    orderBtn.classList.remove('visible');
+}
+
 function loadCategoriesContent() {
     let receivedMealsDB = getMealsDB();
     categories.innerHTML = '';
@@ -7,52 +27,11 @@ function loadCategoriesContent() {
 
 }
 
-function loadTotalCosts() {
-    let receivedMealsDB = getMealsDB();
-    for (let k = 0; k < receivedMealsDB.length; k++) {
-        for (let j = 0; j < receivedMealsDB[k].meals.length; j++) {
-            totalCosts = totalCosts + (receivedMealsDB[k].meals[j].price * receivedMealsDB[k].meals[j].amount);
-        }
-    }
-    totalCosts = totalCosts + deliveryFee;
-    orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)})`;
-}
 
-function loadBasketTotalCosts(i, meal) {
-
-    let receivedMealsDB = getMealsDB();
-    totalAmount = 0;
-    for (let k = 0; k < receivedMealsDB.length; k++) {
-        for (let j = 0; j < receivedMealsDB[k].meals.length; j++) {
-            totalAmount = totalAmount + receivedMealsDB[k].meals[j].amount
-        }
-    }
-    
-    if (totalAmount === 0) {
-        basket.innerHTML = returnEmptyBasket();
-        costs.classList.add('not-visible');
-        orderBtn.classList.add('not-visible');
-    } else {
-        totalCosts = totalCosts + receivedMealsDB[i].meals[meal].price;
-        orderBtn.classList.remove('not-visible');
-        orderBtn.innerHTML = '';
-        orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)})`;
-    }
-}
 
 function addToBasket(i, meal) {
-    // let receivedMealsDB = getMealsDB();
-    // mealsDatabase[i].meals[meal].amount++
-    // saveMealsDBAtLS();
-    // renderBasketPosition();
-    // loadBasketTotalCosts(i, meal);
-
     addAmount(i, meal);
-
-    let receivedMealsDB = getMealsDB();
-    
-    // btnContent.innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`;
-    document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.add('changed-color');
+    orderBtn.classList.add('visible');
 }
 
 function addAmount(i, meal) {
@@ -61,8 +40,28 @@ function addAmount(i, meal) {
     mealsDatabase[i].meals[meal].amount++;
     saveMealsDBAtLS();
     renderBasketPosition();
-    loadBasketTotalCosts(i, meal);
+    calculateTotalCosts();
+    orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`;
+
+    document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.add('changed-color');
     document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`;
+}
+
+function deletePosition(i, meal) {
+    let receivedMealsDB = getMealsDB();
+    mealsDatabase = receivedMealsDB;
+    mealsDatabase[i].meals[meal].amount = 0;
+
+    saveMealsDBAtLS();
+
+    if (checkTotalAmount() === 0) {
+        orderBtn.classList.remove('visible');
+        document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Add to basket`;
+        document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.remove('changed-color');
+        init();
+    } else {
+        init();
+    }
 }
 
 function renderBasketPosition() {
@@ -76,4 +75,20 @@ function renderBasketPosition() {
             }
         }
     }
+}
+
+function calculateTotalCosts() {
+    let receivedMealsDB = getMealsDB();
+    totalCosts = 0;
+    for (let category = 0; category < receivedMealsDB.length; category++) {
+        for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
+            if (receivedMealsDB[category].meals[meal].amount !== 0) {
+                totalCosts = totalCosts + (receivedMealsDB[category].meals[meal].price * receivedMealsDB[category].meals[meal].amount)
+            }
+        }
+    }
+
+    totalCosts = totalCosts + deliveryFee; 
+
+    return totalCosts
 }
