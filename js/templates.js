@@ -1,19 +1,19 @@
-function returnCategoriesContent(receivedMealsDB, i) {
+function returnCategoriesContent(receivedMealsDB, category) {
     return `
         <div class="category__header">
             <div class="category__header_icon">
-                <img src="./assets/icons/categories/${receivedMealsDB[i].category}.png" alt="burger icon">
+                <img src="./assets/icons/categories/${receivedMealsDB[category].category}.png" alt="burger icon">
             </div>
-            <h2 class="category__header_title">${receivedMealsDB[i].category}</h2>
+            <h2 class="category__header_title">${receivedMealsDB[category].category}</h2>
         </div>
 
         <div class="category__meals">
-            ${loadCurrentMeals(receivedMealsDB[i], i)}
+            ${loadCurrentMeals(receivedMealsDB[category], category)}
         </div>
     `;
 }
 
-function returnMealTemplate(receivedMealsDB, i, meal) {
+function returnMealTemplate(receivedMealsDB, category, meal) {
     return `
         <div class="meal">
             <div class="meal__img">
@@ -25,7 +25,7 @@ function returnMealTemplate(receivedMealsDB, i, meal) {
             </div>
             <div class="meal__interaction">
                 <p class="meal__interaction_price">${receivedMealsDB.meals[meal].price.toFixed(2)}€</p>
-                <button id="btnAddToBasket-${i}-${meal}" class="meal__interaction_button" onclick="addToBasket(${i}, ${meal})">Add to basket</button>
+                <button id="btnAddToBasket-${category}-${meal}" class="meal__interaction_button" onclick="addToBasket(${category}, ${meal})">Add to basket</button>
             </div>
         </div>
     `;
@@ -47,48 +47,48 @@ function returnEmptyBasket() {
 
 // function
 
-function returnBasketMealPosition(receivedMealsDB, i, meal) {
+function returnBasketMealPosition(receivedMealsDB, category, meal) {
     return `
         <li class="position">
             <div class="position__header">
-                <h3 class="position__header_name">${receivedMealsDB[i].meals[meal].amount}x ${receivedMealsDB[i].meals[meal].name}</h3>
+                <h3 class="position__header_name">${receivedMealsDB[category].meals[meal].amount}x ${receivedMealsDB[category].meals[meal].name}</h3>
             </div>
             <div class="position__info">
                 <div class="position__info_amount">
-                    <div class="position__info_amount-btn" onclick="deletePosition(${i}, ${meal})">
+                    <div class="position__info_amount-btn" onclick="deletePosition(${category}, ${meal})">
                         <img src="./assets/icons/order/bin.svg" alt="Delete position">
                     </div>
-                    <div class="position__info_amount-num">${receivedMealsDB[i].meals[meal].amount}</div>
-                    <div class="position__info_amount-btn" onclick="addAmount(${i}, ${meal})">
+                    <div class="position__info_amount-num">${receivedMealsDB[category].meals[meal].amount}</div>
+                    <div class="position__info_amount-btn" onclick="addAmount(${category}, ${meal})">
                         <img src="./assets/icons/order/plus.svg" alt="Add amount">
                     </div>
                 </div>
-                <p class="position__info_price">${receivedMealsDB[i].meals[meal].price.toFixed(2)}</p>
+                <p class="position__info_price">${receivedMealsDB[category].meals[meal].price.toFixed(2)}</p>
             </div>
         </li>
     `;
 }
 
-function returnChangedBasketMealPosition(receivedMealsDB, i, meal) {
+function returnChangedBasketMealPosition(receivedMealsDB, category, meal) {
     return `
         <li class="position">
             <div class="position__header">
-                <h3 class="position__header_name">${receivedMealsDB[i].meals[meal].amount}x ${receivedMealsDB[i].meals[meal].name}</h3>
-                <div class="position__header_btn" onclick="deletePosition(${i}, ${meal})">
+                <h3 class="position__header_name">${receivedMealsDB[category].meals[meal].amount}x ${receivedMealsDB[category].meals[meal].name}</h3>
+                <div class="position__header_btn" onclick="deletePosition(${category}, ${meal})">
                     <img src="./assets/icons/order/bin.svg" alt="Delete position">
                 </div>
             </div>
             <div class="position__info">
                 <div class="position__info_amount">
-                    <div class="position__info_amount-btn" onclick="reduceAmount(${i}, ${meal})">
+                    <div class="position__info_amount-btn" onclick="reduceAmount(${category}, ${meal})">
                         <img src="./assets/icons/order/minus.svg" alt="Reduce amount">
                     </div>
-                    <div class="position__info_amount-num">${receivedMealsDB[i].meals[meal].amount}</div>
-                    <div class="position__info_amount-btn" onclick="addAmount(${i}, ${meal})">
+                    <div class="position__info_amount-num">${receivedMealsDB[category].meals[meal].amount}</div>
+                    <div class="position__info_amount-btn" onclick="addAmount(${category}, ${meal})">
                         <img src="./assets/icons/order/plus.svg" alt="Add amount">
                     </div>
                 </div>
-                <p class="position__info_price">${receivedMealsDB[i].meals[meal].price.toFixed(2)}</p>
+                <p class="position__info_price">${receivedMealsDB[category].meals[meal].price.toFixed(2)}</p>
             </div>
         </li>
     `;

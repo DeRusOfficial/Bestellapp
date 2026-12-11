@@ -13,16 +13,15 @@ const deliveryFee = 4.99;
 let totalAmount = 0;
 let totalCosts = 0;
 
+let receivedMealsDB;
+
 
 
 function init() {
     if (localStorage.getItem('mealsDatabaseAtLS') === null) {
         saveMealsDBAtLS();
     } else if (checkTotalAmount() === 0) {
-        basket.innerHTML = returnEmptyBasket();
-        costs.innerHTML = '';
-        orderBtn.classList.remove('visible');
-        basketAmount.classList.remove('visible');
+        clearBasket();
     } else {
         calculateTotalCosts();
         costs.innerHTML = showCosts();
@@ -35,10 +34,10 @@ function init() {
     showAddedToBasket();
 }
 
-function loadCurrentMeals(receivedMealsDB, i) {
+function loadCurrentMeals(receivedMealsDB, category) {
     let arrOfMeals = []
     for (let meal = 0; meal < receivedMealsDB.meals.length; meal++) {
-        arrOfMeals[meal] = returnMealTemplate(receivedMealsDB, i, meal);
+        arrOfMeals[meal] = returnMealTemplate(receivedMealsDB, category, meal);
     }
     return arrOfMeals.join("");
 }
@@ -48,37 +47,6 @@ function saveMealsDBAtLS() {
 }
 
 function getMealsDB() {
-    let mealsDB = JSON.parse(localStorage.getItem('mealsDatabaseAtLS')) || mealsDatabase;
-    return mealsDB
-}
-
-function showAddedToBasket() {
-    let receivedMealsDB = getMealsDB();
-    checkTotalAmount();
-
-    for (let category = 0; category < receivedMealsDB.length; category++) {
-        for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
-            if (receivedMealsDB[category].meals[meal].amount !== 0) {
-                document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.add('changed-color');
-                document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Added ${receivedMealsDB[category].meals[meal].amount}`;
-            }
-        }
-    }
-}
-
-function checkTotalAmount() {
-    let receivedMealsDB = getMealsDB();
-    totalAmount = 0;
-    for (let category = 0; category < receivedMealsDB.length; category++) {
-        for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
-            totalAmount = totalAmount + receivedMealsDB[category].meals[meal].amount;
-        }
-    }
-
-    return totalAmount;
-}
-
-function showOrderBtn(totalCosts) {
-    orderBtn.classList.add('visible');
-    orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`
+    receivedMealsDB = JSON.parse(localStorage.getItem('mealsDatabaseAtLS')) || mealsDatabase;
+    return receivedMealsDB
 }
