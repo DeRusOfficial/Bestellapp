@@ -241,6 +241,10 @@ body {
         height: 80px;
     }
 
+    .header {
+        justify-content: center;
+    }
+
     .header__hamburger {
         display: none;
     }

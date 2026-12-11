@@ -2,7 +2,7 @@ function returnCategoriesContent(receivedMealsDB, category) {
     return `
         <div class="category__header">
             <div class="category__header_icon">
-                <img src="./assets/icons/categories/${receivedMealsDB[category].category}.png" alt="burger icon">
+                <img src="./assets/icons/categories/${receivedMealsDB[category].category.toLowerCase()}.png" alt="burger icon">
             </div>
             <h2 class="category__header_title">${receivedMealsDB[category].category}</h2>
         </div>

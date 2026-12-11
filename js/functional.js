@@ -1,32 +1,20 @@
 function orderNow() {
-    getMealsDB();
-    mealsDatabase = receivedMealsDB;
+    updateMealsDB();
     for (let category = 0; category < receivedMealsDB.length; category++) {
         for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
             mealsDatabase[category].meals[meal].amount = 0;
             restoreMealBtns(category, meal);
-            totalCosts = 0 + deliveryFee;
         }
     }
     saveMealsDBAtLS();
     clearBasket();
-    containerOfBasket.classList.add('not-visible');
     openDialog();
 }
 
-function loadCategoriesContent() {
-    getMealsDB();
-    categories.innerHTML = '';
-    for (let category = 0; category < receivedMealsDB.length; category++) {
-        categories.innerHTML += returnCategoriesContent(receivedMealsDB, category);
-    }
-
-}
 
 
-
-function addToBasket(i, meal) {
-    addAmount(i, meal);
+function addToBasket(category, meal) {
+    addAmount(category, meal);
     orderBtn.classList.add('visible');
 }
 
@@ -58,12 +46,12 @@ function deletePosition(category, meal) {
 function renderBasketPosition() {
     basket.innerHTML = '';
     getMealsDB();
-    for (let k = 0; k < receivedMealsDB.length; k++) {
-        for (let j = 0; j < receivedMealsDB[k].meals.length; j++) {
-            if (receivedMealsDB[k].meals[j].amount === 1) {
-                basket.innerHTML += returnBasketMealPosition(receivedMealsDB, k, j);
-            } else if ((receivedMealsDB[k].meals[j].amount > 1)) {
-                basket.innerHTML += returnChangedBasketMealPosition(receivedMealsDB, k, j);
+    for (let category = 0; category < receivedMealsDB.length; category++) {
+        for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
+            if (receivedMealsDB[category].meals[meal].amount === 1) {
+                basket.innerHTML += returnBasketMealPosition(receivedMealsDB, category, meal);
+            } else if ((receivedMealsDB[category].meals[meal].amount > 1)) {
+                basket.innerHTML += returnChangedBasketMealPosition(receivedMealsDB, category, meal);
             }
         }
     }
@@ -151,6 +139,7 @@ function clearBasket() {
     costs.innerHTML = '';
     orderBtn.classList.remove('visible');
     basketAmount.classList.remove('visible');
+    containerOfBasket.classList.add('not-visible');
 }
 
 

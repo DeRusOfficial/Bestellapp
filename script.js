@@ -25,12 +25,9 @@ function init() {
     } else {
         calculateTotalCosts();
         costs.innerHTML = showCosts();
-        renderBasketPosition();
-        showOrderBtn(totalCosts);
-        basketAmount.classList.add('visible');
-        basketAmount.innerHTML = checkTotalAmount();
+        renderBasket();
     }
-    loadCategoriesContent();
+    renderContent();
     showAddedToBasket();
 }
 
@@ -40,6 +37,21 @@ function loadCurrentMeals(receivedMealsDB, category) {
         arrOfMeals[meal] = returnMealTemplate(receivedMealsDB, category, meal);
     }
     return arrOfMeals.join("");
+}
+
+function renderContent() {
+    getMealsDB();
+    categories.innerHTML = '';
+    for (let category = 0; category < receivedMealsDB.length; category++) {
+        categories.innerHTML += returnCategoriesContent(receivedMealsDB, category);
+    }
+}
+
+function renderBasket() {
+    renderBasketPosition();
+    showOrderBtn(totalCosts);
+    basketAmount.classList.add('visible');
+    basketAmount.innerHTML = checkTotalAmount();
 }
 
 function saveMealsDBAtLS() {
