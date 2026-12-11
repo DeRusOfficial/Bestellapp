@@ -1,4 +1,5 @@
 function openDialog() {
+    dialog.classList.add('visible');
     dialog.showModal();
     setTimeout(() => {
         closeDialog() 
@@ -7,6 +8,7 @@ function openDialog() {
 }
 
 function closeDialog() {
+    dialog.classList.remove('visible');
     dialog.close();
     document.body.classList.remove('no-scroll');
 }

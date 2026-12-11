@@ -1,5 +1,9 @@
 const categories = document.getElementById('categories');
 const basket = document.getElementById('basketPositions');
+const basketAmount = document.getElementById('basketAmount');
+
+const containerOfBasket = document.getElementById('containerOfBasket');
+
 const costs = document.getElementById('costs');
 const dialog = document.getElementById('dialog');
 
@@ -18,11 +22,14 @@ function init() {
         basket.innerHTML = returnEmptyBasket();
         costs.innerHTML = '';
         orderBtn.classList.remove('visible');
+        basketAmount.classList.remove('visible');
     } else {
         calculateTotalCosts();
         costs.innerHTML = showCosts();
         renderBasketPosition();
         showOrderBtn(totalCosts);
+        basketAmount.classList.add('visible');
+        basketAmount.innerHTML = checkTotalAmount();
     }
     loadCategoriesContent();
     showAddedToBasket();

@@ -15,7 +15,19 @@ function orderNow() {
     basket.innerHTML = returnEmptyBasket();
     orderBtn.classList.remove('visible');
     costs.innerHTML = '';
+    containerOfBasket.classList.add('not-visible');
+    basketAmount.classList.remove('visible');
     openDialog();
+}
+
+function openBasket() {
+    containerOfBasket.classList.toggle('visible-block');
+    containerOfBasket.classList.toggle('not-visible');
+}
+
+function closeBasket() {
+    containerOfBasket.classList.remove('visible-block');
+    containerOfBasket.classList.add('not-visible');
 }
 
 function loadCategoriesContent() {
@@ -45,6 +57,8 @@ function addAmount(i, meal) {
     orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`;
     document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.add('changed-color');
     document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`;
+    basketAmount.classList.add('visible');
+    basketAmount.innerHTML = checkTotalAmount();
 }
 
 function reduceAmount(i, meal) {
@@ -56,7 +70,7 @@ function reduceAmount(i, meal) {
     calculateTotalCosts();
     costs.innerHTML = showCosts();
     orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`;
-
+    basketAmount.innerHTML = checkTotalAmount();
     document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.add('changed-color');
     document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Added ${receivedMealsDB[i].meals[meal].amount}`;
 }
@@ -72,6 +86,7 @@ function deletePosition(i, meal) {
         basket.innerHTML = returnEmptyBasket();
         document.getElementById(`btnAddToBasket-${i}-${meal}`).innerHTML = `Add to basket`;
         document.getElementById(`btnAddToBasket-${i}-${meal}`).classList.remove('changed-color');
+        // basketAmount.classList.remove('visible');
         init();
     } else {
         init();

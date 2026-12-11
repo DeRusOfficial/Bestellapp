@@ -39,7 +39,7 @@ function returnEmptyBasket() {
                 Go ahead and choose something delicious!
             </p>
             <div class="basket__content_empty-icon">
-                <img src="./assets/icons/menu/cart.svg" alt="Icon of basket">
+                <img src="./assets/icons/basket.svg" alt="Icon of basket">
             </div>
         </div>
     `;

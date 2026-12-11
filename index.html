@@ -11,7 +11,9 @@
 
     <link rel="stylesheet" href="./styles/header/_header.css">
     <link rel="stylesheet" href="./styles/main/_main.css">
+    <link rel="stylesheet" href="./styles/footer/_footer.css">
     <link rel="stylesheet" href="./styles/dialog/_dialog.css">
+    <link rel="stylesheet" href="./styles/menu/_menu.css">
     <link rel="stylesheet" href="./styles.css">
 
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon/logo-favicon.png">
@@ -61,8 +63,11 @@
 
             </section>
 
-            <div class="container-basket">
-                <section class="basket">
+            <div id="containerOfBasket" class="container-basket not-visible">
+                <section id="basket" class="basket">
+                    <button class="basket__btn" onclick="closeBasket()">
+                        <img src="./assets/icons/order/close.svg" alt="Close Button">
+                    </button>
                     <h2 class="basket__header">Your Basket</h2>
                     <div class="basket__content">
  
@@ -80,9 +85,41 @@
         </section>
     </main>
 
-    <footer class="height-128">
-        sdf
+    <footer class="footer height-128">
+        <nav class="footer__nav">
+            <a href="#" class="footer__nav_link">
+                <img src="./assets/icons/copyright.svg" alt="Copyright"> 2025 BurgerHouse
+            </a>
+            <a href="#" class="footer__nav_link">Imprint</a>
+            <a href="#" class="footer__nav_link">Cookie Preferences</a>
+        </nav>
     </footer>
+
+    <nav class="navbar">
+        <menu class="menu">
+            <li class="menu__button">
+                <button>
+                    <img src="./assets/icons/menu/home.svg" alt="Home">
+                </button>
+            </li>
+            <li class="menu__button">
+                <button>
+                    <img src="./assets/icons/menu/profile.svg" alt="Profile">
+                </button>
+            </li>
+            <li class="menu__button">
+                <button>
+                    <img src="./assets/icons/menu/logo.svg" alt="Logo">
+                </button>
+            </li>
+            <li class="menu__button" onclick="openBasket()">
+                <button>
+                    <img src="./assets/icons/menu/cart.svg" alt="Cart">
+                </button>
+                <div id="basketAmount" class="menu__button_circle"></div>
+            </li>
+        </menu>
+    </nav>
 
     <dialog id="dialog">
         <section class="dialog">
@@ -95,7 +132,6 @@
             <h3 class="dialog__header">Order confirmed!</h3>
             <p class="dialog__text">Your food is on the way!</p>
         </section>
-
     </dialog>
 
     <script src="script.js"></script>

@@ -125,6 +125,7 @@
 
 .category__header_title {
     font-size: 2.5em;
+    color: white;
 }
 
 .container-basket {
@@ -148,6 +149,20 @@
 
     color: #FDEADC;
     text-align: center;
+}
+
+.basket__btn {
+    width: 16px;
+    height: 16px;
+
+    border: none;
+    background-color: rgba(0, 0, 0, 0);
+
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    cursor: pointer;
+    display: none;
 }
 
 .basket__header {
