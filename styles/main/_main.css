@@ -169,6 +169,7 @@
 .basket__header {
     font-size: 2em;
     font-weight: 700;
+    color: var(--secondary-color);
 
     margin-bottom: 32px;
 }
@@ -190,6 +191,8 @@
 .basket__content_empty-info {
     font-size: 1.5em;
     font-weight: 500;
+
+    color: var(--secondary-color);
 }
 
 .basket__content_empty-icon {
@@ -224,31 +227,37 @@
 .costs__subtotal_text {
     font-size: 1.25em;
     font-weight: 600;
+    color: var(--details-color);
 }
 
 .costs__subtotal_value {
     font-size: 1.25em;
     font-weight: 600;
+    color: var(--details-color);
 }
 
 .costs__delivery_text {
     font-size: 1.25em;
     font-weight: 600;
+    color: var(--details-color);
 }
 
 .costs__delivery_value {
     font-size: 1.25em;
     font-weight: 600;
+    color: var(--details-color);
 }
 
 .costs__total_text {
     font-size: 1.375em;
     font-weight: 700;
+    color: var(--details-color);
 }
 
 .costs__total_value {
     font-size: 1.375em;
     font-weight: 700;
+    color: var(--details-color);
 }
 
 .costs__line td {

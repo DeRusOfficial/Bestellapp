@@ -67,10 +67,12 @@ dialog::backdrop {
     font-weight: 700;
     font-family: 'Palanquin', sans-serif;
     line-height: 1em;
+    color: var(--secondary-color);
 }
 
 .dialog__text {
     font-size: 1.5em;
     font-weight: 700;
     font-family: 'Palanquin', sans-serif;
+    color: var(--secondary-color);
 }
