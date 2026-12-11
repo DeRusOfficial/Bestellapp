@@ -3,15 +3,13 @@ function orderNow() {
     for (let category = 0; category < receivedMealsDB.length; category++) {
         for (let meal = 0; meal < receivedMealsDB[category].meals.length; meal++) {
             mealsDatabase[category].meals[meal].amount = 0;
-            restoreMealBtns(category, meal);
+            updateMealsBtns(category, meal);
         }
     }
     saveMealsDBAtLS();
     clearBasket();
     openDialog();
 }
-
-
 
 function addToBasket(category, meal) {
     addAmount(category, meal);
@@ -36,7 +34,7 @@ function deletePosition(category, meal) {
     mealsDatabase[category].meals[meal].amount = 0;
     saveMealsDBAtLS();
     if (checkTotalAmount() === 0) {
-        restoreMealBtns(category, meal);
+        updateMealsBtns(category, meal);
         init();
     } else {
         init();
@@ -56,8 +54,6 @@ function renderBasketPosition() {
         }
     }
 }
-
-
 
 function showCosts() {
     let subTotalCosts;
@@ -102,8 +98,6 @@ function checkTotalAmount() {
     return totalAmount;
 }
 
-
-
 function showOrderBtn(totalCosts) {
     orderBtn.classList.add('visible');
     orderBtn.innerHTML = `Buy now (${totalCosts.toFixed(2)}€)`
@@ -125,13 +119,14 @@ function updateMealsDB() {
 }
 
 function updateMealsBtns(category, meal) {
-    document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.add('changed-color');
-    document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Added ${receivedMealsDB[category].meals[meal].amount}`;
-}
+    if (checkTotalAmount() === 0) {
+        document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Add to basket`;
+        document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.remove('changed-color');
+    } else {
+        document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.add('changed-color');
+        document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Added ${receivedMealsDB[category].meals[meal].amount}`;
+    }
 
-function restoreMealBtns(category, meal) {
-    document.getElementById(`btnAddToBasket-${category}-${meal}`).innerHTML = `Add to basket`;
-    document.getElementById(`btnAddToBasket-${category}-${meal}`).classList.remove('changed-color');
 }
 
 function clearBasket() {
@@ -142,14 +137,14 @@ function clearBasket() {
     containerOfBasket.classList.add('not-visible');
 }
 
-
-
 function openBasket() {
     containerOfBasket.classList.toggle('visible-block');
     containerOfBasket.classList.toggle('not-visible');
+    document.body.classList.toggle('no-scroll');
 }
 
 function closeBasket() {
     containerOfBasket.classList.remove('visible-block');
     containerOfBasket.classList.add('not-visible');
+    document.body.classList.remove('no-scroll');
 }
