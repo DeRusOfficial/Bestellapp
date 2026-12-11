@@ -4,6 +4,7 @@
     margin: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
+    color: var(--font-color);
 }
 
 body {
@@ -18,7 +19,7 @@ body {
     flex-direction: row;
     align-items: center;
 
-    background-color: #E76C1F;
+    background-color: var(--main-color);
 }
 
 
@@ -32,7 +33,11 @@ body {
 }
 
 .changed-color {
-    color: #E76C1F;
+    color: var(--main-color);
+}
+
+.active {
+    fill: var(--main-color);
 }
 
 

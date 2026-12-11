@@ -1,9 +1,7 @@
 :root {
-    --whiteTheme-bgColor: white;
-    --darkTheme-bgColor: rgb(50, 50, 50);
-    --whiteTheme-color: black;
-    --darkTheme-color: white;
-
-    --cardWhiteTheme-bgColor: rgb(177, 177, 177);
-    --cardDarkTheme-bgColor: rgb(77, 77, 77);
+    --main-color: #E76C1F;
+    --secondary-color: #FDEADC;
+    --details-color: #FFFFFF;
+    --font-color: #363534;
+    --basket-color: #363534;
 }

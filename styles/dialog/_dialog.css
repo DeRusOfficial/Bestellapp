@@ -20,8 +20,8 @@ dialog::backdrop {
     border: none;
     border-radius: 30px;
 
-    color: #FDEADC;
-    background-color: #363534;
+    color: var(--secondary-color);
+    background-color: var(--basket-color);
     
     display: flex;
     flex-direction: column;

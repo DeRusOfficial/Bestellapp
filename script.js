@@ -1,11 +1,10 @@
 const categories = document.getElementById('categories');
 const basket = document.getElementById('basketPositions');
 const basketAmount = document.getElementById('basketAmount');
-
 const containerOfBasket = document.getElementById('containerOfBasket');
-
 const costs = document.getElementById('costs');
 const dialog = document.getElementById('dialog');
+const iconActive = document.getElementById('iconActive');
 
 let orderBtn = document.getElementById('orderBtn');
 

@@ -3,7 +3,7 @@
     height: 80px;
 
     padding: 0 max(calc(50% - 960px), 64px);
-    background-color: #363534;
+    background-color: var(--basket-color);
 
     display: none;
     flex-direction: row;
@@ -32,6 +32,7 @@
     height: 32px;
 
     border-radius: 8px;
+    padding: 0;
 
     display: flex;
     justify-content: center;
@@ -41,15 +42,25 @@
     background-color: rgba(0, 0, 0, 0);
 
     cursor: pointer;
+    transition: all 255ms;
 }
 
-.menu li>button>img {
+.menu li>button:hover {
+    background-color: var(--details-color);
+}
+
+.menu li>button:hover>svg>path {
+    transition: all 255ms;
+    fill: var(--main-color);
+}
+
+.menu li>button>svg {
     width: 24px;
     height: 24px;
-}
 
-.menu li button img:last-child {
-    fill: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .menu__button_circle {
@@ -57,8 +68,8 @@
     height: 16px;
 
     border-radius: 50%;
-    color: #E76C1F;
-    background-color: #FDEADC;
+    color: var(--main-color);
+    background-color: var(--secondary-color);
 
     display: none;
     justify-content: center;

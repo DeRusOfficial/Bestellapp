@@ -17,7 +17,7 @@
     font-weight: 400;
     font-family: 'Palanquin', sans-serif;
 
-    color: white;
+    color: var(--details-color);
     text-decoration: none;
 }
 
